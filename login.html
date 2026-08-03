@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录 - 居家老人跌倒风险识别预警系统</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #f0f7ff;
+            font-family: Microsoft YaHei;
+        }
+        /* 顶部导航栏 */
+        .top-header {
+            background-color: #539de2;
+            color: white;
+            padding: 14px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .top-title {
+            font-size: 22px;
+            font-weight: 500;
+        }
+        .top-btn-group button {
+            border: 1px solid #fff;
+            background: transparent;
+            color: white;
+            padding: 5px 16px;
+            margin-left: 10px;
+            border-radius: 3px;
+        }
+        .top-btn-group button:hover {
+            background: rgba(255,255,255,0.2);
+        }
+        /* 居中二级导航 */
+        .second-nav {
+            background: #ffffff;
+            border-bottom: 1px solid #e4edf7;
+            display: flex;
+            justify-content: center;
+            padding: 0 25px;
+        }
+        .second-nav a {
+            padding: 13px 22px;
+            text-decoration: none;
+            color: #333;
+            font-size: 15px;
+        }
+        .second-nav a.active {
+            border-bottom: 3px solid #539de2;
+            color: #539de2;
+        }
+        /* 页面横幅 */
+        .banner-box {
+            width: 82%;
+            margin: 30px auto;
+            height: 160px;
+            background-color: #74b4ee;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+        .banner-main-text {
+            font-size: 36px;
+            font-weight: 500;
+        }
+        .banner-sub-text {
+            margin-top: 12px;
+            font-size: 17px;
+            opacity: 0.9;
+        }
+        /* 登录卡片容器 */
+        .login-wrap {
+            width: 420px;
+            margin: 40px auto 80px;
+        }
+        .login-card {
+            background: #fff;
+            padding: 35px 30px;
+            border-radius: 10px;
+            box-shadow: 0 1px 8px #d4e6f7;
+        }
+        .login-card h3 {
+            text-align: center;
+            color: #2c4964;
+            margin-bottom: 25px;
+        }
+        .form-item {
+            margin-bottom: 18px;
+        }
+        .form-item label {
+            display: block;
+            margin-bottom: 6px;
+            color: #444;
+        }
+        .form-item input,
+        .form-item select {
+            width: 100%;
+            padding: 9px 12px;
+            border: 1px solid #bcd6ee;
+            border-radius: 4px;
+            font-size: 15px;
+        }
+        .login-btn {
+            width: 100%;
+            background: #539de2;
+            color: #fff;
+            border: none;
+            padding: 10px;
+            border-radius: 4px;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+        .login-btn:hover {
+            background: #4088c9;
+        }
+        .switch-tab {
+            text-align: center;
+            margin-top:15px;
+            color:#539de2;
+            cursor:pointer;
+        }
+        .register-box {
+            display:none;
+        }
+    </style>
+</head>
+<body>
+<!-- 顶部导航 -->
+<div class="top-header">
+    <div class="top-title">居家老人跌倒风险识别预警系统</div>
+    <div class="top-btn-group">
+        <span id="userTip">未登录</span>
+        <button onclick="location.href='login.html'" class="active">登录</button>
+    </div>
+</div>
+
+<!-- 居中二级导航 -->
+<div class="second-nav">
+    <a href="index.html">首页</a >
+    <a href="device.html">设备管理</a >
+    <a href="dashboard.html">数据看板查询</a >
+    <a href="warningConfig.html">预警配置</a >
+    <a href="userManage.html">老人档案管理</a >
+    <a href="fallEvent.html">跌倒事件处理</a >
+</div>
+
+<!-- 静态横幅 -->
+<div class="banner-box">
+    <div class="banner-main-text">系统登录</div>
+    <div class="banner-sub-text">管理员/家属/护工账号登录入口</div>
+</div>
+
+<!-- 登录表单区域 -->
+<div class="login-wrap">
+    <div class="login-card">
+        <div class="login-box">
+            <h3>账号登录</h3>
+            <form id="loginForm">
+                <div class="form-item">
+                    <label>账号</label>
+                    <input type="text" id="loginAccount" placeholder="请输入账号" required>
+                </div>
+                <div class="form-item">
+                    <label>密码</label>
+                    <input type="password" id="loginPwd" placeholder="请输入密码" required>
+                </div>
+                <div class="form-item">
+                    <label>登录身份</label>
+                    <select id="loginRole">
+                        <option value="admin">系统管理员</option>
+                        <option value="family">家属用户</option>
+                        <option value="nurse">护工</option>
+                    </select>
+                </div>
+                <button class="login-btn" type="submit">登录系统</button>
+            </form>
+            <div class="switch-tab" onclick="switchTab()">没有账号？去注册</div>
+        </div>
+
+        <div class="register-box">
+            <h3>账号注册</h3>
+            <form id="regForm">
+                <div class="form-item">
+                    <label>账号</label>
+                    <input type="text" id="regAccount" placeholder="自定义账号" required>
+                </div>
+                <div class="form-item">
+                    <label>密码</label>
+                    <input type="password" id="regPwd" placeholder="设置密码" required>
+                </div>
+                <div class="form-item">
+                    <label>身份</label>
+                    <select id="regRole">
+                        <option value="admin">系统管理员</option>
+                        <option value="family">家属用户</option>
+                        <option value="nurse">护工</option>
+                    </select>
+                </div>
+                <button class="login-btn" type="submit">注册账号</button>
+            </form>
+            <div class="switch-tab" onclick="switchTab()">已有账号？去登录</div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // 切换登录/注册面板
+    function switchTab(){
+        let loginBox = document.querySelector('.login-box');
+        let regBox = document.querySelector('.register-box');
+        if(loginBox.style.display == 'none'){
+            loginBox.style.display = 'block';
+            regBox.style.display = 'none';
+        }else{
+            loginBox.style.display = 'none';
+            regBox.style.display = 'block';
+        }
+    }
+
+    // 获取本地存储的用户数组
+    function getUserList(){
+        let userStr = localStorage.getItem("userList");
+        if(!userStr) return [];
+        return JSON.parse(userStr);
+    }
+
+    // 保存用户列表到本地存储
+    function saveUserList(list){
+        localStorage.setItem("userList", JSON.stringify(list));
+    }
+
+    // 注册逻辑
+    document.getElementById('regForm').addEventListener('submit',function(e){
+        e.preventDefault();
+        let account = document.getElementById('regAccount').value.trim();
+        let pwd = document.getElementById('regPwd').value.trim();
+        let role = document.getElementById('regRole').value;
+        let userList = getUserList();
+
+        // 判断账号是否已存在
+        let exist = userList.find(item=>item.account == account);
+        if(exist){
+            alert("账号已存在，请更换！");
+            return;
+        }
+        userList.push({account,pwd,role});
+        saveUserList(userList);
+        alert("注册成功，请登录！");
+        switchTab();
+    })
+
+    // 登录逻辑
+    document.getElementById('loginForm').addEventListener('submit', function(e){
+        e.preventDefault();
+        let account = document.getElementById('loginAccount').value.trim();
+        let pwd = document.getElementById('loginPwd').value.trim();
+        let role = document.getElementById('loginRole').value;
+        let userList = getUserList();
+
+        // 匹配账号密码身份
+        let targetUser = userList.find(item=>item.account == account && item.pwd == pwd && item.role == role);
+        if(!targetUser){
+            alert("账号/密码/身份不匹配");
+            return;
+        }
+        // 记录登录状态
+        localStorage.setItem("loginUser", JSON.stringify(targetUser));
+        alert("登录成功，跳转首页");
+        window.location.href = "index.html";
+    })
+</script>
+
+</body>
+</html>

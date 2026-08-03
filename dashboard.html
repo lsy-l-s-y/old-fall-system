@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据看板查询 - 居家老人跌倒风险识别预警系统</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #f0f7ff;
+            font-family: Microsoft YaHei;
+        }
+        /* 顶部导航栏 */
+        .top-header {
+            background-color: #539de2;
+            color: white;
+            padding: 14px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .top-title {
+            font-size: 22px;
+            font-weight: 500;
+        }
+        .top-btn-group button {
+            border: 1px solid #fff;
+            background: transparent;
+            color: white;
+            padding: 5px 16px;
+            margin-left: 10px;
+            border-radius: 3px;
+        }
+        .top-btn-group button:hover {
+            background: rgba(255,255,255,0.2);
+        }
+        /* 居中二级导航 */
+        .second-nav {
+            background: #ffffff;
+            border-bottom: 1px solid #e4edf7;
+            display: flex;
+            justify-content: center;
+            padding: 0 25px;
+        }
+        .second-nav a {
+            padding: 13px 22px;
+            text-decoration: none;
+            color: #333;
+            font-size: 15px;
+        }
+        .second-nav a.active {
+            border-bottom: 3px solid #539de2;
+            color: #539de2;
+        }
+        /* 页面横幅 */
+        .banner-box {
+            width: 82%;
+            margin: 30px auto;
+            height: 160px;
+            background-color: #74b4ee;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+        .banner-main-text {
+            font-size: 36px;
+            font-weight: 500;
+        }
+        .banner-sub-text {
+            margin-top: 12px;
+            font-size: 17px;
+            opacity: 0.9;
+        }
+        /* 主容器 */
+        .container-main {
+            width: 82%;
+            margin: 0 auto 60px;
+        }
+        .stat-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .stat-card {
+            background: #fff;
+            padding: 24px 16px;
+            border-radius: 8px;
+            box-shadow: 0 1px 8px #d4e6f7;
+            text-align: center;
+        }
+        .stat-num {
+            font-size: 32px;
+            color: #539de2;
+            font-weight: bold;
+            margin: 8px 0;
+        }
+        .chart-wrap {
+            display: grid;
+            grid-template-columns: 65% 33%;
+            gap: 2%;
+        }
+        .chart-card {
+            background: #fff;
+            padding: 24px;
+            border-radius: 8px;
+            box-shadow: 0 1px 8px #d4e6f7;
+        }
+        .risk-item {
+            padding: 10px 12px;
+            margin-bottom: 10px;
+            border-radius: 6px;
+        }
+        .risk-urgent {background:#f8d0d0;color:#c02020}
+        .risk-high {background:#ffe9cc;color:#e67000}
+        .risk-low {background:#fff9cc;color:#b89000}
+    </style>
+</head>
+<body>
+<!-- 顶部导航 -->
+<div class="top-header">
+     <div class="top-title">居家老人跌倒风险识别预警系统</div>
+    <div class="top-btn-group">
+    <span id="userTip">未登录</span>
+    <button onclick="location.href='login.html'">登录</button>
+</div>
+</div>
+
+<!-- 居中二级导航 -->
+<div class="second-nav">
+    <a href="index.html">首页</a >
+    <a href="device.html">设备管理</a >
+    <a href="dashboard.html" class="active">数据看板查询</a >
+    <a href="warningConfig.html">预警配置</a >
+    <a href="userManage.html">老人档案管理</a >
+    <a href="fallEvent.html">跌倒事件处理</a >
+</div>
+
+<!-- 静态横幅 -->
+<div class="banner-box">
+    <div class="banner-main-text">数据统计看板</div>
+    <div class="banner-sub-text">跌倒事件、设备在线、风险趋势可视化统计</div>
+</div>
+
+<div class="container-main">
+    <!-- 统计卡片 -->
+    <div class="stat-row">
+        <div class="stat-card">
+            <h5>在线设备总数</h5>
+            <div class="stat-num">12</div>
+            <span class="text-secondary">总设备15台</span>
+        </div>
+        <div class="stat-card">
+            <h5>今日跌倒事件</h5>
+            <div class="stat-num">4</div>
+            <span class="text-secondary">紧急告警1条</span>
+        </div>
+        <div class="stat-card">
+            <h5>在册老人</h5>
+            <div class="stat-num">9</div>
+            <span class="text-secondary">绑定家属16人</span>
+        </div>
+        <div class="stat-card">
+            <h5>待处理告警</h5>
+            <div class="stat-num">2</div>
+            <span class="text-secondary">超时未处理1条</span>
+        </div>
+    </div>
+
+    <!-- 图表区域 -->
+    <div class="chart-wrap">
+        <div class="chart-card">
+            <h5>近7天跌倒事件趋势</h5>
+            <canvas id="eventChart"></canvas>
+        </div>
+        <div class="chart-card">
+            <h5>实时风险告警</h5>
+            <div class="risk-item risk-urgent">
+                <b>紧急告警</b> 张三 客厅跌倒 未处理
+            </div>
+            <div class="risk-item risk-high">
+                <b>高风险</b> 李四 卧室疑似跌倒
+            </div>
+            <div class="risk-item risk-low">
+                <b>低风险</b> 王五 轻微动作异常
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    const ctx = document.getElementById('eventChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: ['8.1','8.2','8.3','8.4','8.5','8.6','8.7'],
+            datasets: [{
+                label: '跌倒事件数量',
+                data: [2,1,4,3,2,0,1],
+                borderColor: '#539de2',
+                fill: true,
+                backgroundColor: 'rgba(83, 157, 226,0.1)'
+            }]
+        }
+    })
+</script>
+<script> window.onload = function(){
+    let loginUser = localStorage.getItem("loginUser");
+    if(!loginUser){
+        alert("请先登录系统");
+        window.location.href = "login.html";
+    }else{
+        let user = JSON.parse(loginUser);
+        document.getElementById("userTip").innerText = "欢迎："+user.account;
+    }
+    }  
+</script>
+</body>
+</html>

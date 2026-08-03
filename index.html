@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>居家老人跌倒风险识别预警系统</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #f0f7ff;
+            font-family: Microsoft YaHei;
+        }
+        .top-header {
+            background-color: #539de2;
+            color: white;
+            padding: 14px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .top-title {
+            font-size: 22px;
+            font-weight: 500;
+        }
+        .top-btn-group button {
+            border: 1px solid #fff;
+            background: transparent;
+            color: white;
+            padding: 5px 16px;
+            margin-left: 10px;
+            border-radius: 3px;
+        }
+        .top-btn-group button:hover {
+            background: rgba(255,255,255,0.2);
+        }
+        .second-nav {
+            background: #ffffff;
+            border-bottom: 1px solid #e4edf7;
+            display: flex;
+            padding: 0 25px;
+            justify-content: center;
+        }
+        .second-nav a {
+            padding: 13px 22px;
+            text-decoration: none;
+            color: #333;
+            font-size: 15px;
+        }
+        .second-nav a.active {
+            border-bottom: 3px solid #539de2;
+            color: #539de2;
+        }
+        .banner-box {
+            width: 82%;
+            margin: 30px auto;
+            height: 360px;
+            background-color: #74b4ee;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            position: relative;
+        }
+        .banner-box .left-btn, .banner-box .right-btn {
+            position: absolute;
+            width: 42px;
+            height: 42px;
+            border-radius: 6px;
+            border: none;
+            background: rgba(255,255,255,0.25);
+            color: white;
+            font-size: 20px;
+        }
+        .banner-main-text {
+            font-size: 40px;
+            font-weight: 500;
+        }
+        .banner-sub-text {
+            margin-top: 12px;
+            font-size: 17px;
+            opacity: 0.9;
+        }
+        .dot.active {background: #fff;}
+        /* 系统功能标题 */
+        .func-title {
+            text-align: center;
+            font-size: 28px;
+            color: #222;
+            margin-bottom: 35px;
+            position: relative;
+        }
+        .func-title::after {
+            content: '';
+            width: 60px;
+            height: 3px;
+            background: #539de2;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: -10px;
+        }
+        /* 四个功能卡片 横向布局 */
+        .card-wrap {
+            width: 82%;
+            margin: 0 auto 60px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+        .func-card {
+            background: #fff;
+            padding: 30px 20px;
+            border-radius: 8px;
+            box-shadow: 0 1px 8px #d4e6f7;
+            text-align: center;
+        }
+        .card-hd {
+            font-size: 19px;
+            font-weight: 500;
+            margin-bottom: 12px;
+            color: #222;
+        }
+        .card-desc {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+        .more-link {
+            color: #539de2;
+            text-decoration: none;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+<!-- 顶部最顶层导航 -->
+<div class="top-header">
+    <div class="top-title">居家老人跌倒风险识别预警系统</div>
+    <div class="top-btn-group">
+        <span>欢迎访问</span>
+        <button onclick="location.href='login.html'">登录</button>
+        <button onclick="location.href='register.html'">注册</button>
+    </div>
+</div>
+
+<!-- 第二层菜单导航 -->
+<div class="second-nav">
+    <a href="index.html" class="active">首页</a >
+    <a href="device.html">设备管理</a >
+    <a href="dashboard.html">数据查询</a >
+    <a href="warningConfig.html">预警配置</a >
+    <a href="userManage.html">档案管理</a >
+    <a href="fallEvent.html">跌倒事件处理</a >
+</div>
+
+<!-- 轮播横幅区域 -->
+<div class="banner-box">
+    <div class="banner-main-text">欢迎来到居家老人跌倒风险识别预警系统</div>
+    <div class="banner-sub-text">智能识别老人跌倒异常，实时预警守护居家安全</div>
+</div>
+
+<!-- 功能模块标题 -->
+<div class="func-title">系统功能</div>
+
+<!-- 四个功能卡片 -->
+<div class="card-wrap">
+    <div class="func-card">
+        <div class="card-hd">设备管理</div>
+        <div class="card-desc">管理摄像头、智能手环等硬件设备，支持设备新增、编辑、状态查看与解绑操作</div>
+        <a href="device.html" class="more-link">了解更多 →</a >
+    </div>
+    <div class="func-card">
+        <div class="card-hd">跌倒统计</div>
+        <div class="card-desc">汇总所有跌倒告警记录，按时间、风险等级多维度统计，可视化图表展示数据</div>
+        <a href="dashboard.html" class="more-link">了解更多 →</a >
+    </div>
+    <div class="func-card">
+        <div class="card-hd">预警配置</div>
+        <div class="card-desc">自定义跌倒判定阈值、通知方式，支持短信、小程序多渠道告警推送设置</div>
+        <a href="warningConfig.html" class="more-link">了解更多 →</a >
+    </div>
+    <div class="func-card">
+        <div class="card-hd">档案管理</div>
+        <div class="card-desc">录入老人基础健康资料、绑定紧急联系人，管理系统账号权限与个人信息</div>
+        <a href="userManage.html" class="more-link">了解更多 →</a >
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script> window.onload = function(){
+    let loginUser = localStorage.getItem("loginUser");
+    if(!loginUser){
+        alert("请先登录系统");
+        window.location.href = "login.html";
+    }else{
+        let user = JSON.parse(loginUser);
+        document.getElementById("userTip").innerText = "欢迎："+user.account;
+    }
+    }  
+</script>
+</body>
+</html>
